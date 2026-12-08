@@ -796,3 +796,5 @@ document.querySelectorAll(".modal").forEach(modal => {
 renderCart();
 
 console.log("VORTEX GAMING STORE READY!");
+const ADMIN_NAME = "ADMIN-YAHYO";
+const ADMIN_EMAIL = "pdpgimkit@gmail.com";
