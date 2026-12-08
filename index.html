@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+
+  <title>VORTEX | Gaming Store</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container nav">
+
+      <a href="#" class="logo">VORTEX<span>.</span></a>
+
+      <nav class="nav-links">
+        <a href="#home">Bosh sahifa</a>
+        <a href="#products">Mahsulotlar</a>
+        <a href="#about">Biz haqimizda</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="adminButton" class="admin-button">
+          ADMIN
+        </button>
+
+        <button id="cartButton" class="cart-button">
+          SAVATCHA <span id="cartCount">0</span>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish">
+          ☰
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+
+        <div class="hero-text">
+          <p class="hero-label">NEXT LEVEL GAMING EXPERIENCE</p>
+
+          <h1>
+            YOUR GAME.<br>
+            YOUR <span>POWER.</span>
+          </h1>
+
+          <p class="hero-description">
+            Gaming olamidagi eng yaxshi jihozlar.
+            O‘yinlaringizni yangi darajaga olib chiqing.
+          </p>
+
+          <a href="#products" class="hero-button">
+            MAHSULOTLARNI KO‘RISH →
+          </a>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-circle">
+            <span>V</span>
+          </div>
+          <p>VORTEX GAMING STORE</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+      <div class="container features-grid">
+
+        <div class="feature">
+          <span>01</span>
+          <div>
+            <h3>SIFATLI MAHSULOTLAR</h3>
+            <p>Gaming uchun tanlangan jihozlar</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span>02</span>
+          <div>
+            <h3>QULAY BUYURTMA</h3>
+            <p>Bir necha bosqichda buyurtma</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span>03</span>
+          <div>
+            <h3>ZAMONAVIY DIZAYN</h3>
+            <p>Yangi avlod gaming mahsulotlari</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products-section" id="products">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <p class="section-label">OUR COLLECTION</p>
+            <h2>GAMING <span>MAHSULOTLARI</span></h2>
+          </div>
+
+          <p class="section-description">
+            O‘zingizga kerakli gaming jihozlarini tanlang.
+          </p>
+        </div>
+
+        <div class="category-list">
+          <button class="category-button active" data-category="all">
+            BARCHASI
+          </button>
+
+          <button class="category-button" data-category="Klaviatura">
+            KLAVIATURA
+          </button>
+
+          <button class="category-button" data-category="Sichqoncha">
+            SICHQONCHA
+          </button>
+
+          <button class="category-button" data-category="Quloqchin">
+            QULOQCHIN
+          </button>
+
+          <button class="category-button" data-category="Monitor">
+            MONITOR
+          </button>
+        </div>
+
+        <div id="productGrid" class="product-grid">
+          <p class="loading">Mahsulotlar yuklanmoqda...</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+      <div class="container about-content">
+
+        <div>
+          <p class="section-label">ABOUT VORTEX</p>
+          <h2>O‘YINNI <span>BOSHQA</span><br>DARAJADA O‘YNA.</h2>
+        </div>
+
+        <p>
+          VORTEX — gaming jihozlari uchun zamonaviy onlayn do‘kon.
+          Bizning maqsadimiz o‘yinchilar uchun qulay va sifatli
+          mahsulotlarni bir joyda taqdim etish.
+        </p>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <a href="#" class="logo">VORTEX<span>.</span></a>
+
+      <p>© 2026 VORTEX. Barcha huquqlar himoyalangan.</p>
+
+      <a href="#home">YUQORIGA ↑</a>
+    </div>
+  </footer>
+
+  <!-- CART MODAL -->
+  <div class="modal" id="cartModal">
+    <div class="modal-content">
+
+      <button class="modal-close" data-close="cartModal">✕</button>
+
+      <p class="section-label">YOUR SHOPPING CART</p>
+      <h2>SAVATCHA</h2>
+
+      <div id="cartItems" class="cart-items">
+        <p>Savatcha bo‘sh.</p>
+      </div>
+
+      <div class="cart-total">
+        <span>JAMI:</span>
+        <strong><span id="cartTotal">0</span> so‘m</strong>
+      </div>
+
+      <hr>
+
+      <h3>BUYURTMA MA'LUMOTLARI</h3>
+
+      <form id="orderForm">
+
+        <label for="customerName">Ismingiz</label>
+        <input
+          type="text"
+          id="customerName"
+          placeholder="Ismingizni kiriting"
+          required
+        >
+
+        <label for="customerPhone">Telefon raqamingiz</label>
+        <input
+          type="tel"
+          id="customerPhone"
+          placeholder="+998 90 123 45 67"
+          required
+        >
+
+        <label for="customerAddress">Manzilingiz</label>
+        <textarea
+          id="customerAddress"
+          placeholder="Manzilingizni kiriting"
+          required
+        ></textarea>
+
+        <button type="submit" class="primary-button">
+          BUYURTMA BERISH →
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content login-content">
+
+      <button class="modal-close" data-close="loginModal">✕</button>
+
+      <p class="section-label">VORTEX CONTROL PANEL</p>
+      <h2>ADMIN LOGIN</h2>
+
+      <form id="loginForm">
+
+        <label for="Admin-yahyo">ADMIN EMAIL</label>
+        <input
+          type="email"
+          id="Admin-yahyo"
+          placeholder="Email manzilingiz"
+          value="PDPGIMKIT@GMAIL.COM"
+          required
+        >
+
+        <label for="A9638686a">PASSWORD</label>
+        <input
+          type="password"
+          id="A9638686a"
+          placeholder="Parolni kiriting"
+          required
+        >
+
+        <button type="submit" class="primary-button">
+          KIRISH →
+        </button>
+
+        <p id="loginMessage" class="message"></p>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <section id="adminPanel" class="admin-panel">
+    <div class="container">
+
+      <div class="admin-heading">
+        <div>
+          <p class="section-label">VORTEX MANAGEMENT</p>
+          <h2>ADMIN <span>PANEL</span></h2>
+          <p>ADMIN-YAHYO</p>
+        </div>
+
+        <button id="logoutButton" class="logout-button">
+          CHIQISH
+        </button>
+      </div>
+
+      <!-- ADD PRODUCT -->
+      <div class="admin-box">
+        <h3>YANGI MAHSULOT QO‘SHISH</h3>
+
+        <form id="productForm">
+
+          <label for="productName">Mahsulot nomi</label>
+          <input
+            type="text"
+            id="productName"
+            placeholder="Masalan: Logitech G Pro X"
+            required
+          >
+
+          <label for="productPrice">Narxi (so‘m)</label>
+          <input
+            type="number"
+            id="productPrice"
+            placeholder="1500000"
+            min="1"
+            required
+          >
+
+          <label for="productImage">Rasm URL</label>
+          <input
+            type="url"
+            id="productImage"
+            placeholder="https://example.com/image.jpg"
+            required
+          >
+
+          <label for="productCategory">Kategoriya</label>
+          <select id="productCategory" required>
+            <option value="">Kategoriyani tanlang</option>
+            <option value="Klaviatura">Klaviatura</option>
+            <option value="Sichqoncha">Sichqoncha</option>
+            <option value="Quloqchin">Quloqchin</option>
+            <option value="Monitor">Monitor</option>
+            <option value="Boshqa">Boshqa</option>
+          </select>
+
+          <label for="productDescription">Tavsif</label>
+          <textarea
+            id="productDescription"
+            placeholder="Mahsulot haqida ma'lumot"
+          ></textarea>
+
+          <button type="submit" class="primary-button">
+            MAHSULOT QO‘SHISH +
+          </button>
+
+        </form>
+      </div>
+
+      <!-- ADMIN PRODUCTS -->
+      <div class="admin-box">
+        <h3>MAHSULOTLARNI BOSHQARISH</h3>
+
+        <div id="adminProducts">
+          <p>Mahsulotlar yuklanmoqda...</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- JAVASCRIPT -->
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>
