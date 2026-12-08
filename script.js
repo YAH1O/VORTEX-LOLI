@@ -20,11 +20,17 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 // ======================================
-// 1. FIREBASE CONFIG
+// 1. VORTEX ADMIN SETTINGS
 // ======================================
 
-// Eski Firebase ma'lumotlaringni shu yerga qo'y.
-// Avvalgi loyihangdagi qiymatlarni o'zgartirma.
+const ADMIN_NAME = "ADMIN-YAHYO";
+const ADMIN_EMAIL = "pdpgimkit@gmail.com";
+
+// ======================================
+// 2. FIREBASE CONFIG
+// ======================================
+
+// Firebase Console'dagi haqiqiy Config'ni qo'y.
 
 const firebaseConfig = {
   apiKey: "SENING_API_KEY",
@@ -40,7 +46,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 // ======================================
-// 2. VARIABLES
+// 3. VARIABLES
 // ======================================
 
 let currentUser = null;
@@ -52,7 +58,7 @@ let cart = JSON.parse(
 );
 
 // ======================================
-// 3. HTML ELEMENTS
+// 4. HTML ELEMENTS
 // ======================================
 
 const productGrid = document.getElementById("productGrid");
@@ -60,8 +66,11 @@ const adminPanel = document.getElementById("adminPanel");
 const loginModal = document.getElementById("loginModal");
 const cartModal = document.getElementById("cartModal");
 
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+
 // ======================================
-// 4. SECURITY
+// 5. SECURITY HELPERS
 // ======================================
 
 function escapeHTML(value = "") {
@@ -77,6 +86,7 @@ function escapeHTML(value = "") {
 function safeImageURL(value) {
   try {
     const url = new URL(value);
+
     return ["https:", "http:"].includes(url.protocol)
       ? url.href
       : "";
@@ -86,7 +96,7 @@ function safeImageURL(value) {
 }
 
 // ======================================
-// 5. PRICE FORMAT
+// 6. PRICE FORMAT
 // ======================================
 
 function formatPrice(price) {
@@ -94,7 +104,7 @@ function formatPrice(price) {
 }
 
 // ======================================
-// 6. LOAD PRODUCTS FROM FIREBASE
+// 7. LOAD PRODUCTS
 // ======================================
 
 onSnapshot(
@@ -111,7 +121,7 @@ onSnapshot(
   },
 
   error => {
-    console.error("Firebase error:", error);
+    console.error("Firebase products error:", error);
 
     productGrid.innerHTML =
       "<p>Mahsulotlarni yuklashda xatolik!</p>";
@@ -119,7 +129,7 @@ onSnapshot(
 );
 
 // ======================================
-// 7. DISPLAY PRODUCTS
+// 8. DISPLAY PRODUCTS
 // ======================================
 
 function renderProducts(category = "all") {
@@ -181,7 +191,7 @@ function renderProducts(category = "all") {
 }
 
 // ======================================
-// 8. CATEGORY FILTER
+// 9. CATEGORY FILTER
 // ======================================
 
 document.querySelectorAll(".category-button").forEach(button => {
@@ -200,7 +210,7 @@ document.querySelectorAll(".category-button").forEach(button => {
 });
 
 // ======================================
-// 9. CART SAVE
+// 10. CART SAVE
 // ======================================
 
 function saveCart() {
@@ -214,7 +224,7 @@ function saveCart() {
 }
 
 // ======================================
-// 10. ADD TO CART
+// 11. ADD TO CART
 // ======================================
 
 function addToCart(id) {
@@ -226,18 +236,14 @@ function addToCart(id) {
   const existing = cart.find(item => item.id === id);
 
   if (existing) {
-
     existing.quantity++;
-
   } else {
-
     cart.push({
       id: product.id,
       name: product.name,
       price: Number(product.price),
       quantity: 1
     });
-
   }
 
   saveCart();
@@ -246,7 +252,7 @@ function addToCart(id) {
 }
 
 // ======================================
-// 11. DISPLAY CART
+// 12. DISPLAY CART
 // ======================================
 
 function renderCart() {
@@ -269,9 +275,7 @@ function renderCart() {
   const cartItems = document.getElementById("cartItems");
 
   if (!cart.length) {
-
     cartItems.innerHTML = "<p>Savatcha bo‘sh.</p>";
-
     return;
   }
 
@@ -297,21 +301,17 @@ function renderCart() {
 }
 
 // ======================================
-// 12. CART BUTTONS
+// 13. CART BUTTONS
 // ======================================
 
 document.getElementById("cartButton").onclick = () => {
-
   cartModal.classList.add("active");
-
   renderCart();
-
 };
 
 document.addEventListener("click", event => {
 
   const addButton = event.target.closest("[data-add]");
-
   const removeButton = event.target.closest("[data-remove]");
 
   if (addButton) {
@@ -319,19 +319,17 @@ document.addEventListener("click", event => {
   }
 
   if (removeButton) {
-
     cart = cart.filter(
       item => item.id !== removeButton.dataset.remove
     );
 
     saveCart();
-
   }
 
 });
 
 // ======================================
-// 13. ADMIN BUTTON
+// 14. ADMIN BUTTON
 // ======================================
 
 document.getElementById("adminButton").onclick = () => {
@@ -347,37 +345,37 @@ document.getElementById("adminButton").onclick = () => {
     }
 
   } else {
-
     loginModal.classList.add("active");
-
   }
 
 };
 
 // ======================================
-// 14. ADMIN LOGIN
+// 15. ADMIN LOGIN
 // ======================================
 
-document.getElementById("loginForm")
-.addEventListener("submit", async event => {
+loginForm.addEventListener("submit", async event => {
 
   event.preventDefault();
 
-  const email = document.getElementById("Admin-yahyo")
+  const username = document.getElementById("Admin-yahyo")
     .value.trim();
 
   const password = document.getElementById("A9638686a")
     .value;
 
-  const message = document.getElementById("loginMessage");
+  if (username !== ADMIN_NAME) {
+    loginMessage.textContent = "Admin nomi noto‘g‘ri!";
+    return;
+  }
 
-  message.textContent = "Tekshirilmoqda...";
+  loginMessage.textContent = "Tekshirilmoqda...";
 
   try {
 
     const result = await signInWithEmailAndPassword(
       auth,
-      email,
+      ADMIN_EMAIL,
       password
     );
 
@@ -392,8 +390,7 @@ document.getElementById("loginForm")
 
       await signOut(auth);
 
-      message.textContent = "Bu akkaunt admin emas!";
-
+      loginMessage.textContent = "Bu akkaunt admin emas!";
       return;
     }
 
@@ -401,32 +398,26 @@ document.getElementById("loginForm")
     isAdmin = true;
 
     loginModal.classList.remove("active");
-
     adminPanel.classList.add("visible");
 
-    adminPanel.scrollIntoView({
-      behavior: "smooth"
-    });
-
-    message.textContent = "";
-
+    loginMessage.textContent = "";
     event.target.reset();
 
     alert("VORTEX ADMIN PANELGA XUSH KELIBSIZ!");
 
   } catch (error) {
 
-    console.error(error);
+    console.error("Firebase login:", error.code);
 
-    message.textContent =
-      "Email yoki parol noto‘g‘ri!";
+    loginMessage.textContent =
+      "Kirish xatosi: " + error.code;
 
   }
 
 });
 
 // ======================================
-// 15. CHECK ADMIN AUTHENTICATION
+// 16. CHECK ADMIN AUTHENTICATION
 // ======================================
 
 onAuthStateChanged(auth, async user => {
@@ -466,7 +457,7 @@ onAuthStateChanged(auth, async user => {
 });
 
 // ======================================
-// 16. ADD PRODUCT
+// 17. ADD PRODUCT
 // ======================================
 
 document.getElementById("productForm")
@@ -508,9 +499,7 @@ document.getElementById("productForm")
     !Number.isFinite(product.price) ||
     product.price <= 0
   ) {
-
     alert("Ma'lumotlarni to‘g‘ri kiriting!");
-
     return;
   }
 
@@ -523,7 +512,7 @@ document.getElementById("productForm")
 
     event.target.reset();
 
-    alert("VORTEX: Mahsulot muvaffaqiyatli qo‘shildi!");
+    alert("VORTEX: Mahsulot qo‘shildi!");
 
   } catch (error) {
 
@@ -536,7 +525,7 @@ document.getElementById("productForm")
 });
 
 // ======================================
-// 17. ADMIN PRODUCTS
+// 18. ADMIN PRODUCTS
 // ======================================
 
 function renderAdminProducts() {
@@ -544,9 +533,7 @@ function renderAdminProducts() {
   const container = document.getElementById("adminProducts");
 
   if (!products.length) {
-
     container.innerHTML = "<p>Mahsulotlar mavjud emas.</p>";
-
     return;
   }
 
@@ -555,15 +542,8 @@ function renderAdminProducts() {
     <div class="admin-product">
 
       <div>
-
-        <strong>
-          ${escapeHTML(product.name)}
-        </strong>
-
-        <p>
-          ${formatPrice(product.price)} so‘m
-        </p>
-
+        <strong>${escapeHTML(product.name)}</strong>
+        <p>${formatPrice(product.price)} so‘m</p>
       </div>
 
       <button
@@ -580,7 +560,7 @@ function renderAdminProducts() {
 }
 
 // ======================================
-// 18. DELETE PRODUCT
+// 19. DELETE PRODUCT
 // ======================================
 
 document.getElementById("adminProducts")
@@ -591,17 +571,11 @@ document.getElementById("adminProducts")
   if (!button) return;
 
   if (!isAdmin) {
-
     alert("Admin ruxsati yo‘q!");
-
     return;
   }
 
-  const confirmed = confirm(
-    "Mahsulotni o‘chirmoqchimisiz?"
-  );
-
-  if (!confirmed) return;
+  if (!confirm("Mahsulotni o‘chirmoqchimisiz?")) return;
 
   try {
 
@@ -622,7 +596,7 @@ document.getElementById("adminProducts")
 });
 
 // ======================================
-// 19. ORDER SYSTEM
+// 20. ORDER SYSTEM
 // ======================================
 
 document.getElementById("orderForm")
@@ -631,9 +605,7 @@ document.getElementById("orderForm")
   event.preventDefault();
 
   if (!cart.length) {
-
     alert("Savatcha bo‘sh!");
-
     return;
   }
 
@@ -656,24 +628,18 @@ document.getElementById("orderForm")
   const order = {
 
     customerName: name,
-
     customerPhone: phone,
-
     customerAddress: address,
 
     items: cart.map(item => ({
-
       id: item.id,
       name: item.name,
       price: item.price,
       quantity: item.quantity
-
     })),
 
-    total: total,
-
+    total,
     status: "Yangi",
-
     createdAt: serverTimestamp()
 
   };
@@ -686,11 +652,9 @@ document.getElementById("orderForm")
     );
 
     cart = [];
-
     saveCart();
 
     event.target.reset();
-
     cartModal.classList.remove("active");
 
     alert("VORTEX: Buyurtmangiz qabul qilindi!");
@@ -706,7 +670,7 @@ document.getElementById("orderForm")
 });
 
 // ======================================
-// 20. ADMIN LOGOUT
+// 21. ADMIN LOGOUT
 // ======================================
 
 document.getElementById("logoutButton").onclick = async () => {
@@ -716,7 +680,6 @@ document.getElementById("logoutButton").onclick = async () => {
     await signOut(auth);
 
     isAdmin = false;
-
     adminPanel.classList.remove("visible");
 
     alert("Admin akkauntdan chiqildi!");
@@ -732,31 +695,26 @@ document.getElementById("logoutButton").onclick = async () => {
 };
 
 // ======================================
-// 21. MOBILE MENU
+// 22. MOBILE MENU
 // ======================================
 
 const menuToggle = document.getElementById("menuToggle");
-
 const navLinks = document.querySelector(".nav-links");
 
 menuToggle.onclick = () => {
-
   navLinks.classList.toggle("open");
-
 };
 
 navLinks.querySelectorAll("a").forEach(link => {
 
   link.addEventListener("click", () => {
-
     navLinks.classList.remove("open");
-
   });
 
 });
 
 // ======================================
-// 22. CLOSE MODALS
+// 23. CLOSE MODALS
 // ======================================
 
 document.querySelectorAll("[data-close]").forEach(button => {
@@ -773,16 +731,12 @@ document.querySelectorAll("[data-close]").forEach(button => {
 
 });
 
-// Modal tashqarisini bosganda yopish
-
 document.querySelectorAll(".modal").forEach(modal => {
 
   modal.addEventListener("click", event => {
 
     if (event.target === modal) {
-
       modal.classList.remove("active");
-
     }
 
   });
@@ -790,11 +744,9 @@ document.querySelectorAll(".modal").forEach(modal => {
 });
 
 // ======================================
-// 23. INITIALIZE
+// 24. INITIALIZE
 // ======================================
 
 renderCart();
 
 console.log("VORTEX GAMING STORE READY!");
-const ADMIN_NAME = "ADMIN-YAHYO";
-const ADMIN_EMAIL = "pdpgimkit@gmail.com";
